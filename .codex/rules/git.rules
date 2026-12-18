@@ -1,0 +1,56 @@
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "--force-with-lease"]],
+    decision = "forbidden",
+    justification = "Force push is blocked for every agent.",
+    match = [["git", "push", "--force", "origin", "fix/x"]],
+    not_match = [["git", "push", "origin", "fix/x"]],
+)
+prefix_rule(
+    pattern = ["git", "push", "origin", ["main", "staging"]],
+    decision = "forbidden",
+    justification = "main and staging only receive changes through a pull request.",
+    match = [["git", "push", "origin", "main"], ["git", "push", "origin", "staging"]],
+    not_match = [["git", "push", "origin", "fix/x"]],
+)
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+    justification = "Discards work without a way back.",
+    match = [["git", "reset", "--hard", "HEAD"]],
+    not_match = [["git", "reset", "--soft", "HEAD~1"]],
+)
+prefix_rule(
+    pattern = ["git", "clean", ["-f", "-fd", "-df", "-fx", "-xf", "-fdx"]],
+    decision = "forbidden",
+    justification = "Deletes untracked files for good.",
+    match = [["git", "clean", "-fd"]],
+    not_match = [["git", "clean", "-n"]],
+)
+prefix_rule(
+    pattern = [["git"], ["checkout", "restore"], ["."]],
+    decision = "forbidden",
+    justification = "Discards all working tree changes.",
+    match = [["git", "checkout", "."], ["git", "restore", "."]],
+    not_match = [["git", "restore", "--staged", "."]],
+)
+prefix_rule(
+    pattern = ["git", "branch", "-D"],
+    decision = "forbidden",
+    justification = "Deletes a branch even if it was never merged.",
+    match = [["git", "branch", "-D", "feat/x"]],
+    not_match = [["git", "branch", "-d", "feat/x"]],
+)
+prefix_rule(
+    pattern = ["git", "rebase"],
+    decision = "forbidden",
+    justification = "Rewrites history.",
+    match = [["git", "rebase", "main"]],
+    not_match = [["git", "merge", "main"]],
+)
+prefix_rule(
+    pattern = ["gh", "repo", "delete"],
+    decision = "forbidden",
+    justification = "Deletes the repository.",
+    match = [["gh", "repo", "delete", "owner/repo"]],
+    not_match = [["gh", "repo", "view"]],
+)
