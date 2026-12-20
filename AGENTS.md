@@ -26,6 +26,7 @@ Dos agentes comparten este repo: Claude es el dev y Codex es QA. Los commits y l
 ## Worktrees
 - Máximo 5 worktrees a la vez, sin contar el repo principal. Antes de crear uno o de levantar su servidor, el dev comprueba que quedan 4 GB de RAM libres. Si no se cumple, no lo crea, deja la tarea en cola y se lo dice a Johan.
 - Cada worktree usa su propio puerto.
+- Al terminar, el dev quita el worktree y borra la rama local con `scripts/limpiar-ramas.ps1`, que solo borra ramas cuyo PR ya se mergeó. `git branch -D` sigue bloqueado.
 
 ## Comandos que nadie ejecuta
 `git push --force`, `git reset --hard`, `git clean -f`, `git checkout .`, `git restore .`, `git branch -D`, `git rebase`, `git push` a `main` o a `staging`, cualquier comando con `--no-verify`, `gh repo delete`, y leer, editar o commitear `.env.local`. Un worktree nuevo recibe `.env.local` con un comando de copia, sin abrir el archivo.
