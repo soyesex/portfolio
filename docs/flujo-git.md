@@ -52,7 +52,10 @@ Borrar al terminar:
 ```
 git worktree remove C:\Users\suare\proyectos\portfolio-wt\feat-nombre
 ```
-La rama local no se borra todavía: `git branch -d` rechaza una rama integrada con squash y `git branch -D` está bloqueado. Johan debe decidir cómo se limpian esas ramas.
+```
+powershell -File scripts\limpiar-ramas.ps1
+```
+`git branch -d` rechaza una rama integrada con squash y `git branch -D` está bloqueado. El script borra una rama local solo si GitHub tiene un PR mergeado cuyo último commit es el de la rama. Deja las ramas con trabajo sin mergear y las que están abiertas en un worktree.
 
 ## Bloqueos
 La lista está en `AGENTS.md`. Son reglas de cada herramienta, no una barrera de seguridad: cubren la forma habitual de cada comando. Variantes como `git -C . push` o una opción puesta al final pueden esquivarlas. Lo que las vuelve firmes son las reglas de GitHub sobre `main` y `staging`, que se aplican en el servidor. Para cambiarlas: Settings, Rules, Rulesets del repo.
